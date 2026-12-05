@@ -27,17 +27,33 @@ module.exports = [
       },
     },
   },
-  {
-    name: 'strapi::cors',
+   {
+    name: "strapi::cors",
     config: {
-      enabled: true,
       origin: [
-        'http://localhost:3000',
-        'https://wealthbloomers.vercel.app', // optional: set this in your Strapi .env for production
-      ].filter(Boolean),
-      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'],
-      headers: ['Content-Type', 'Authorization', 'Origin', 'Accept'],
-      keepHeaderOnError: true,
+        "https://wealthbloomers-l69rmfb1s-empleapot-6693.vercel.app",
+        "https://wealthbloomers.vercel.app",
+      ],
+
+      methods: [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS",
+        "HEAD",
+      ],
+
+      headers: [
+        "Content-Type",
+        "Authorization",
+        "Origin",
+        "Accept",
+      ],
+
+      keepHeadersOnError: true,
+      maxAge: 86400,
     },
   },
   'strapi::poweredBy',
