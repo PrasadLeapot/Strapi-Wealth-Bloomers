@@ -641,7 +641,15 @@ export interface ApiContactMessageContactMessage
     > &
       Schema.Attribute.Private;
     message: Schema.Attribute.Text & Schema.Attribute.Required;
-    phone: Schema.Attribute.String;
+    phone: Schema.Attribute.BigInteger &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: '12';
+          min: '10';
+        },
+        string
+      >;
     publishedAt: Schema.Attribute.DateTime;
     status: Schema.Attribute.Enumeration<
       ['New', 'Read', 'Replied', 'Archived']
